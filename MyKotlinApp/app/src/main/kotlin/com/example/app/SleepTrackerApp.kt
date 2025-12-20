@@ -1,10 +1,7 @@
 package com.example.app
 
 import android.app.Application
-import com.example.app.data.db.SleepDatabase
+import dagger.hilt.android.HiltAndroidApp
 
-class SleepTrackerApp : Application() {
-    val database: SleepDatabase by lazy {
-        SleepDatabase.getDatabase(this)
-    }
-}
+@HiltAndroidApp
+class SleepTrackerApp : Application()

@@ -8,12 +8,14 @@ import com.example.app.domain.usecase.DeleteSleepUseCase
 import com.example.app.domain.usecase.GetAllSleepUseCase
 import com.example.app.domain.usecase.GetSleepByIdUseCase
 import com.example.app.domain.usecase.UpdateSleepUseCase
+import dagger.hilt.android.lifecycle.HiltViewModel
+import javax.inject.Inject
 import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
-class SleepViewModel(
+@HiltViewModel
+class SleepViewModel @Inject constructor(
     private val addSleepUseCase: AddSleepUseCase,
     private val updateSleepUseCase: UpdateSleepUseCase,
     private val deleteSleepUseCase: DeleteSleepUseCase,

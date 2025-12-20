@@ -6,11 +6,13 @@ import androidx.room.Room
 import androidx.room.RoomDatabase
 import androidx.room.TypeConverters
 import com.example.app.data.models.Sleep
+import com.example.app.data.models.User
 
-@Database(entities = [Sleep::class], version = 1, exportSchema = false)
+@Database(entities = [Sleep::class, User::class], version = 2, exportSchema = false)
 @TypeConverters(LocalDateTimeConverter::class)
 abstract class SleepDatabase : RoomDatabase() {
     abstract fun sleepDao(): SleepDao
+    abstract fun userDao(): UserDao
 
     companion object {
         @Volatile
@@ -22,7 +24,9 @@ abstract class SleepDatabase : RoomDatabase() {
                     context.applicationContext,
                     SleepDatabase::class.java,
                     "sleep_database"
-                ).build()
+                )
+                .fallbackToDestructiveMigration() // For simplicity in this example
+                .build()
                 INSTANCE = instance
                 instance
             }
